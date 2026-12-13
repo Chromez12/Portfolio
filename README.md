@@ -21,10 +21,6 @@ There is no build step, no package manager and no backend. Open `index.html` in 
 11. [Database Structure](#database-structure)
 12. [API Documentation](#api-documentation)
 13. [Customizing the Content](#customizing-the-content)
-14. [Future Improvements](#future-improvements)
-15. [Limitations](#limitations)
-16. [Contributing](#contributing)
-17. [License](#license)
 
 ---
 
@@ -245,40 +241,3 @@ Not applicable. The page makes no API calls of its own. The only external networ
 - **Daily axioms:** edit the `DAILY_AXIOMS` array in `script.js`.
 - **Themes:** edit the CSS custom properties in the `[data-theme="..."]` blocks at the top of `style.css`.
 - **Projects, LeetCode numbers, contact details:** edit the corresponding sections of `index.html`.
-
-## Future Improvements
-
-The following are suggestions based on gaps visible in the current code, not planned features:
-
-- Connect the contact form to a real service (email API or form backend).
-- Link each project's "Source" button to its actual repository.
-- Add a live-demo link and screenshots to this README once the site is deployed.
-- Let `Esc` close the essay reader and book drawer (currently it only closes the command palette).
-- Add `prefers-reduced-motion` handling for the canvas background and animations.
-- Add keyboard focus management inside the modals.
-- Move essay and book content out of `script.js` into separate data or Markdown files.
-
-## Limitations
-
-- **The contact form is simulated.** Submitting it only shows a confirmation message after a short delay; no message is sent or stored. Use the email address in the Correspondence section instead.
-- **The visitor stamp counter is per browser.** It starts at 142 and increases only in the visitor's own `localStorage`; it is not a shared or real count.
-- **Project "Source" buttons and the GitHub, LinkedIn and LeetCode links** point to the generic site home pages (`https://github.com`, `https://linkedin.com`, `https://leetcode.com`), not to specific profiles or repositories. The four project case studies (AlgoFlow, PulseData, Marginalia Engine, FocusMate) are descriptions only; their code is not part of this repository.
-- The LeetCode counts, reading progress and the visitor counter's starting value are static text/values in the source.
-- The Binary Search demo sorts the array first and picks its search target from the array automatically; it does not accept a target from the user.
-- Google Fonts require an internet connection.
-- Browser compatibility is not documented or tested in the repository. There are no automated tests.
-
-## Contributing
-
-This is a personal portfolio, so the content is specific to its owner. Fixes to bugs, typos or accessibility are welcome:
-
-1. Fork the repository.
-2. Create a branch: `git checkout -b fix/short-description`
-3. Make your change and check it in at least one desktop and one mobile-width browser window.
-4. Commit and push your branch, then open a pull request describing what changed and why.
-
-There is no contribution guide, code style configuration or test suite in the repository.
-
-## License
-
-No license file is included in the repository, so no license is currently granted. Unless the owner adds one, all rights are reserved by the author. If you are the owner and want others to reuse the code, add a `LICENSE` file (for example MIT) and update this section.
