@@ -1,368 +1,1088 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="obsidian">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Immersive 3D portfolio of a passionate student developer skilled in HTML5, JavaScript, CSS, Python, and SQL — with 500+ LeetCode problems solved." />
-  <meta name="theme-color" content="#050510" />
-  <title>Enosh | Developer Portfolio</title>
+    content="Enosh John Cooper — Software Engineer, Essayist, and Problem Solver (574+ LeetCode). Exploring distributed systems, algorithmic invariants, typography, and literature." />
+  <meta name="keywords"
+    content="Enosh John Cooper, Software Engineer, Programmer, Writer, Essays, LeetCode, Algorithms, Distributed Systems, Typography, Newsreader, Web Audio" />
+  <meta name="theme-color" content="#0c0e12" />
+  <title>Enosh John Cooper — Software Engineer &amp; Essayist</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-  <!-- ─── THREE.JS BACKDROP ─── -->
-  <div id="scene-container"></div>
+  <!-- ─── TACTILE AMBIENT BACKGROUND CANVAS ─── -->
+  <canvas id="ambient-canvas"></canvas>
 
-  <!-- ─── NAVIGATION ─── -->
-  <nav class="navbar" id="navbar">
-    <a href="#hero" class="nav-logo">E.</a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#leetcode">LeetCode</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  <!-- ─── TOAST NOTIFICATION ─── -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
+    <span class="toast-icon">✨</span>
+    <span class="toast-message" id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- ─── SITE NAVIGATION & UTILITIES ─── -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-badge" title="Enosh John Cooper — Software &amp; Prose">
+        <span class="brand-avatar">EC</span>
+        <div class="brand-text">
+          <span class="brand-name">Enosh Cooper</span>
+          <span class="brand-role">Engineer &bull; Essayist</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#essays">Essays</a>
+        <a href="#dsa-lab">Algorithmic Lab</a>
+        <a href="#projects">Works</a>
+        <a href="#bookshelf">The Library</a>
+        <a href="#digital-garden">Garden</a>
+        <a href="#music-lounge">Audio</a>
+        <a href="#contact">Correspondence</a>
+      </nav>
+
+      <div class="header-aside">
+        
+        <!-- Command Palette Trigger Button -->
+        <button class="palette-trigger-btn" id="cmd-palette-btn" title="Open Command Palette (Ctrl+K or ⌘K)">
+          <span class="kbd-pill"><span class="cmd-symbol">⌘</span>K</span>
+          <span class="palette-btn-label">Index</span>
+        </button>
+
+        <!-- Tactile Theme Switcher -->
+        <div class="theme-switcher-wrapper">
+          <button class="theme-toggle-btn" id="theme-btn" title="Switch Reading Theme (Obsidian / Parchment / Sepia)">
+            <span class="theme-dot" id="theme-dot"></span>
+            <span class="theme-label" id="theme-label">Obsidian</span>
+          </button>
+        </div>
+
+        <!-- Live IST Clock -->
+        <div class="live-clock-pill" title="Local Time in India Standard Time (UTC+5:30)">
+          <span class="pulse-dot"></span>
+          <span class="clock-label">IST</span>
+          <span class="clock-time" id="live-ist-clock">--:--:--</span>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
   <main>
 
-    <!-- ══════════════ HERO ══════════════ -->
-    <section class="hero section" id="hero">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          Open to opportunities
+    <!-- ══════════════════════ HERO SECTION: THE PROEM ══════════════════════ -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+
+        <div class="hero-header-row">
+          <div class="status-chip">
+            <span class="status-indicator"></span>
+            <span>Writing on Algorithmic Invariants &bull; Available for 2025/2026 Software Roles</span>
+          </div>
+          <span class="hero-date" id="hero-current-date">October 2025</span>
         </div>
-        <h1 class="hero-name">
-          <span class="line">Hi, I'm</span>
-          <span class="line gradient-text">Enosh John Cooper</span>
+
+        <h1 class="hero-headline">
+          Engineering systems with <em class="serif-italic">algorithmic rigor</em>, crafting prose with <span class="accent-word">literary discipline</span>.
         </h1>
-        <p class="hero-title">Student Developer &amp; Problem Solver Data Analayst</p>
-        <p class="hero-typing">
-          <span id="typing-text"></span><span class="cursor"></span>
+
+        <p class="hero-bio">
+          I am <strong>Enosh John Cooper</strong> — a computer science student, essayist, and builder. I see code as formal prose written for human comprehension as much as machine execution. When not analyzing complexity bounds (<strong>574+ LeetCode</strong> solved), I explore distributed systems, write technical essays, annotate foundational literature, and compose focus audio.
         </p>
-        <a href="#projects" class="hero-cta">
-          Explore My Work
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-      </div>
-      <div class="scroll-indicator">
-        <div class="mouse"></div>
-        Scroll
-      </div>
-    </section>
 
-    <!-- ══════════════ ABOUT ══════════════ -->
-    <section class="section" id="about">
-      <div class="section-inner">
-        <div class="about-grid">
-
-          <div class="about-visual reveal">
-            <div class="ring"></div>
-            <div class="ring"></div>
-            <div class="ring"></div>
-            <div class="avatar-placeholder">E</div>
+        <!-- Writer & Programmer Interactive Triptych Deck -->
+        <div class="personal-deck">
+          
+          <!-- 1. Interactive Focus Synthesizer Card -->
+          <div class="deck-card music-player-card">
+            <div class="deck-card-top">
+              <span class="deck-tag"><span class="deck-icon">🎧</span> Focus Synthesizer</span>
+              <span class="audio-state-text" id="audio-state-label">Lo-Fi Harmonic Chords</span>
+            </div>
+            <div class="player-main">
+              <div class="vinyl-disc" id="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-center"></div>
+              </div>
+              <div class="track-info">
+                <span class="track-title" id="track-title">Aria Math (Lo-Fi Pad)</span>
+                <span class="track-artist" id="track-artist">C418 &bull; Deep Focus Writing</span>
+                <div class="audio-bars" id="audio-bars">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <button class="player-toggle-btn" id="player-toggle-btn" aria-label="Play or Pause ambient synthesizer">
+                <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+            </div>
           </div>
 
-          <div class="about-text">
-            <span class="section-label reveal">About Me</span>
-            <h2 class="section-title reveal reveal-delay-1">
-              Crafting digital<br /><span class="gradient-text">experiences</span>
-            </h2>
-            <p class="reveal reveal-delay-2">
-              I'm a passionate student developer who loves turning ideas into elegant, functional code.
-              With a strong foundation in web technologies and a deep love for problem-solving,
-              I've sharpened my skills through hundreds of algorithm challenges and hands-on projects.
-            </p>
-            <p class="reveal reveal-delay-3">
-              Whether it's building responsive web interfaces, writing Python scripts,
-              or optimizing SQL queries — I bring curiosity, persistence, and attention to detail
-              to everything I create.
-            </p>
-            <div class="about-stats reveal reveal-delay-4">
-              <div class="stat-item">
-                <div class="stat-number" data-count="500" data-suffix="+">0</div>
-                <div class="stat-label">LeetCode Solved</div>
+          <!-- 2. The Open Marginalia Card (Currently Reading) -->
+          <div class="deck-card reading-card" id="open-reading-deck">
+            <div class="deck-card-top">
+              <span class="deck-tag"><span class="deck-icon">📖</span> On The Desk</span>
+              <span class="reading-progress">p. 184 of 540</span>
+            </div>
+            <div class="reading-main">
+              <div class="book-mini-cover">
+                <span>DDIA</span>
               </div>
-              <div class="stat-item">
-                <div class="stat-number" data-count="5">0</div>
-                <div class="stat-label">Core Skills</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number" data-count="2">0</div>
-                <div class="stat-label">Projects Built</div>
+              <div class="book-info">
+                <span class="book-title">Designing Data-Intensive Applications</span>
+                <span class="book-author">Martin Kleppmann</span>
+                <p class="book-quote" id="deck-marginalia-quote">“Reliability, scalability, and maintainability are not luxuries — they are the foundation.”</p>
               </div>
             </div>
           </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ SKILLS ══════════════ -->
-    <section class="section" id="skills">
-      <div class="section-inner">
-        <div class="skills-wrapper">
-
-          <div class="skills-header">
-            <span class="section-label reveal" style="justify-content:center;">Tech Stack</span>
-            <h2 class="section-title reveal reveal-delay-1">
-              My <span class="gradient-text">Skill Set</span>
-            </h2>
-          </div>
-
-          <!-- 3D Orbiting Skill Spheres -->
-          <div class="skills-3d-viewport reveal reveal-delay-2">
-            <div class="skill-orbit-container">
-
-              <div class="skill-orb html" title="HTML5">
-                <span class="skill-icon">&#x2756;</span>
-                <span class="skill-name">HTML5</span>
-              </div>
-
-              <div class="skill-orb javascript" title="JavaScript">
-                <span class="skill-icon">&#x26A1;</span>
-                <span class="skill-name">JS</span>
-              </div>
-
-              <div class="skill-orb css" title="CSS">
-                <span class="skill-icon">&#x2728;</span>
-                <span class="skill-name">CSS</span>
-              </div>
-
-              <div class="skill-orb python" title="Python">
-                <span class="skill-icon">&#x1F40D;</span>
-                <span class="skill-name">Python</span>
-              </div>
-
-              <div class="skill-orb sql" title="SQL">
-                <span class="skill-icon">&#x1F5C4;</span>
-                <span class="skill-name">SQL</span>
-              </div>
-
+          <!-- 3. Daily Algorithmic Axiom Card -->
+          <div class="deck-card axiom-card" id="axiom-deck-card">
+            <div class="deck-card-top">
+              <span class="deck-tag"><span class="deck-icon">💡</span> Daily Invariant</span>
+              <span class="reading-progress" id="axiom-category">Amortization</span>
             </div>
-          </div>
-
-          <!-- Skill Detail Cards -->
-          <div class="skills-detail-grid">
-
-            <div class="skill-card reveal" style="--card-accent: #e34c26;">
-              <div class="skill-card-icon">&#x2756;</div>
-              <div class="skill-card-name">HTML5</div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill" data-width="92" style="background:#e34c26;"></div>
+            <div class="axiom-main">
+              <div class="axiom-symbol">O(1)</div>
+              <div class="axiom-info">
+                <span class="axiom-title" id="axiom-title">The Invariant Principle</span>
+                <p class="axiom-text" id="axiom-text">“State machines become deterministic when every loop boundary maintains a provable truth invariant.”</p>
               </div>
-              <div class="skill-level">92% — Advanced</div>
             </div>
-
-            <div class="skill-card reveal reveal-delay-1" style="--card-accent: #f0db4f;">
-              <div class="skill-card-icon">&#x26A1;</div>
-              <div class="skill-card-name">JavaScript</div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill" data-width="88" style="background:#f0db4f;"></div>
-              </div>
-              <div class="skill-level">88% — Advanced</div>
-            </div>
-
-            <div class="skill-card reveal reveal-delay-2" style="--card-accent: #264de4;">
-              <div class="skill-card-icon">&#x2728;</div>
-              <div class="skill-card-name">CSS</div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill" data-width="90" style="background:#264de4;"></div>
-              </div>
-              <div class="skill-level">90% — Advanced</div>
-            </div>
-
-            <div class="skill-card reveal reveal-delay-3" style="--card-accent: #3776ab;">
-              <div class="skill-card-icon">&#x1F40D;</div>
-              <div class="skill-card-name">Python</div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill" data-width="85" style="background:#3776ab;"></div>
-              </div>
-              <div class="skill-level">85% — Proficient</div>
-            </div>
-
-            <div class="skill-card reveal reveal-delay-4" style="--card-accent: #00bcd4;">
-              <div class="skill-card-icon">&#x1F5C4;</div>
-              <div class="skill-card-name">SQL</div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill" data-width="80" style="background:#00bcd4;"></div>
-              </div>
-              <div class="skill-level">80% — Proficient</div>
-            </div>
-
+            <button class="deck-mini-action" id="next-axiom-btn" title="Cycle Next Axiom">Cycle &rarr;</button>
           </div>
 
         </div>
-      </div>
-    </section>
 
-    <!-- ══════════════ LEETCODE ══════════════ -->
-    <section class="section" id="leetcode">
-      <div class="section-inner">
-        <div class="leetcode-grid">
-
-          <!-- Donut Chart -->
-          <div class="leetcode-visual reveal">
-            <div class="donut-container">
-              <svg viewBox="0 0 200 200">
-                <circle class="donut-bg" cx="100" cy="100" r="90" />
-                <!-- Easy: 154/500 = 40% -->
-                <circle class="donut-segment" cx="100" cy="100" r="90" stroke="#22c55e" stroke-dasharray="0 565.48"
-                  stroke-dashoffset="0" data-percent="40" />
-                <!-- Medium: 261/500 = 44% -->
-                <circle class="donut-segment" cx="100" cy="100" r="90" stroke="#f59e0b" stroke-dasharray="0 565.48"
-                  stroke-dashoffset="-226.19" data-percent="44" />
-                <!-- Hard: 94/500 = 16% -->
-                <circle class="donut-segment" cx="100" cy="100" r="90" stroke="#ef4444" stroke-dasharray="0 565.48"
-                  stroke-dashoffset="-475.0" data-percent="16" />
-              </svg>
-              <div class="donut-center">
-                <div class="donut-total" data-count="500">0</div>
-                <div class="donut-label">Solved</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Info -->
-          <div class="leetcode-info">
-            <span class="section-label reveal">Competitive Coding</span>
-            <h2 class="reveal reveal-delay-1">
-              <span class="gradient-text">500 Problems</span><br />Conquered
-            </h2>
-            <p class="leetcode-desc reveal reveal-delay-2">
-              From arrays to dynamic programming, I've tackled challenges across every major
-              data structure and algorithm category — building deep problem-solving instincts along the way.
-            </p>
-            <div class="leetcode-breakdown reveal reveal-delay-3">
-              <div class="breakdown-item">
-                <span class="breakdown-dot easy"></span>
-                <span class="breakdown-label">Easy</span>
-                <span class="breakdown-count easy" data-count="154">0</span>
-              </div>
-              <div class="breakdown-item">
-                <span class="breakdown-dot medium"></span>
-                <span class="breakdown-label">Medium</span>
-                <span class="breakdown-count medium" data-count="261">0</span>
-              </div>
-              <div class="breakdown-item">
-                <span class="breakdown-dot hard"></span>
-                <span class="breakdown-label">Hard</span>
-                <span class="breakdown-count hard" data-count="94">0</span>
-              </div>
-            </div>
-          </div>
-
+        <div class="hero-action-bar">
+          <a href="#essays" class="btn btn-primary">
+            <span>Read Longform Essays</span>
+            <span class="btn-badge">4 Essays</span>
+          </a>
+          <a href="#dsa-lab" class="btn btn-secondary">
+            <span>Open Algorithmic Lab</span>
+            <span class="btn-badge">Interactive</span>
+          </a>
+          <button class="btn btn-ghost" id="cmd-palette-hero-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Command Palette (⌘K)</span>
+          </button>
+          <button class="btn btn-ghost" id="hero-copy-email-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Correspondence Email</span>
+          </button>
         </div>
+
       </div>
     </section>
 
-    <!-- ══════════════ PROJECTS ══════════════ -->
-    <section class="section" id="projects">
-      <div class="section-inner">
+    <!-- ══════════════════════ SECTION: ESSAYS & TECHNICAL WRITING ══════════════════════ -->
+    <section class="section essays-section" id="essays">
+      <div class="container">
 
-        <div class="projects-header">
-          <span class="section-label reveal" style="justify-content:center;">Portfolio</span>
-          <h2 class="section-title reveal reveal-delay-1">
-            Featured <span class="gradient-text">Projects</span>
+        <div class="section-lead">
+          <div class="badge-row">
+            <span class="eyebrow">The Writing Desk</span>
+            <span class="live-tag">Longform &amp; Marginalia</span>
+          </div>
+          <h2 class="section-title">
+            Essays on <em class="serif-italic">Computation, Systems &amp; Craft</em>
           </h2>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- Project 1 -->
-          <div class="project-card reveal">
-            <div class="project-card-image">
-              <span class="project-icon">🚀</span>
-            </div>
-            <div class="project-card-body">
-              <h3 class="project-card-title">Personal Portfolio</h3>
-              <p class="project-card-desc">
-                An immersive 3D portfolio website featuring a Three.js particle backdrop, smooth scroll animations,
-                interactive skill orbs, and a responsive glassmorphism design — the very site you're viewing now.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">HTML5</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">Three.js</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════════ CONTACT ══════════════ -->
-    <section class="section" id="contact">
-      <div class="section-inner">
-        <div class="contact-content">
-          <span class="section-label reveal" style="justify-content:center;">Get In Touch</span>
-          <h2 class="section-title reveal reveal-delay-1">
-            Let's <span class="gradient-text">Connect</span>
-          </h2>
-          <p class="contact-desc reveal reveal-delay-2">
-            I'm always open to discussing new projects, creative ideas,
-            or opportunities to be part of something amazing.
+          <p class="section-subtitle">
+            Longform technical writing, philosophical essays, and reflections on code as a literary discipline. Click any piece to read with interactive marginalia and reading progress.
           </p>
-          <div class="contact-links reveal reveal-delay-3">
-            <a href="mailto:hello@example.com" class="contact-link" id="contact-email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              Email
-            </a>
-            <a href="https://github.com" target="_blank" class="contact-link" id="contact-github">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-            <a href="https://linkedin.com" target="_blank" class="contact-link" id="contact-linkedin">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-              LinkedIn
-            </a>
-            <a href="https://leetcode.com" target="_blank" class="contact-link" id="contact-leetcode">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
-              </svg>
-              LeetCode
-            </a>
-          </div>
         </div>
+
+        <!-- Essay Filter Tabs -->
+        <div class="essay-filter-bar">
+          <button class="filter-tab active" data-filter="all">All Pieces (4)</button>
+          <button class="filter-tab" data-filter="systems">Systems &amp; Architecture</button>
+          <button class="filter-tab" data-filter="algorithms">Algorithms &amp; Math</button>
+          <button class="filter-tab" data-filter="craft">Craft &amp; Philosophy</button>
+          <button class="filter-tab" data-filter="typography">Typography &amp; Tools</button>
+        </div>
+
+        <!-- Essays Editorial Grid -->
+        <div class="essays-editorial-grid" id="essays-grid">
+
+          <!-- Essay 1 -->
+          <article class="essay-card" data-category="algorithms systems" data-essay-id="essay-invariants">
+            <div class="essay-meta-top">
+              <span class="essay-date">October 2025</span>
+              <span class="essay-dot">&bull;</span>
+              <span class="essay-read-time">6 min read</span>
+              <span class="essay-tag algorithms">Algorithms &amp; Invariants</span>
+            </div>
+            <h3 class="essay-title">
+              <a href="javascript:void(0)" class="essay-open-trigger" data-essay-id="essay-invariants">
+                The Geometry of Invariants: Why Clean Code is Compressed Thought
+              </a>
+            </h3>
+            <p class="essay-excerpt">
+              Every bug is an unstated assumption. In competitive programming and systems programming alike, beauty is not decoration — it is the mathematical compression of state invariants into minimal, unshakeable logic.
+            </p>
+            <div class="essay-footer-row">
+              <div class="essay-keywords">
+                <span>#LoopInvariants</span>
+                <span>#LiterateCode</span>
+                <span>#ProofOfCorrectness</span>
+              </div>
+              <button class="essay-action-btn essay-open-trigger" data-essay-id="essay-invariants">
+                <span>Read Essay &amp; Marginalia</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Essay 2 -->
+          <article class="essay-card" data-category="systems craft" data-essay-id="essay-compilers">
+            <div class="essay-meta-top">
+              <span class="essay-date">August 2025</span>
+              <span class="essay-dot">&bull;</span>
+              <span class="essay-read-time">8 min read</span>
+              <span class="essay-tag systems">Language &amp; Architecture</span>
+            </div>
+            <h3 class="essay-title">
+              <a href="javascript:void(0)" class="essay-open-trigger" data-essay-id="essay-compilers">
+                On Compilers and Sentences: Abstract Syntax Trees for Human Thought
+              </a>
+            </h3>
+            <p class="essay-excerpt">
+              Chomsky grammars and recursive descent parsers are not just compiler trivia; they mirror the hierarchical structure of human rhetoric. Why writing modular code trains the essayist to construct flawless paragraphs.
+            </p>
+            <div class="essay-footer-row">
+              <div class="essay-keywords">
+                <span>#AST</span>
+                <span>#Grammars</span>
+                <span>#CognitiveLoad</span>
+              </div>
+              <button class="essay-action-btn essay-open-trigger" data-essay-id="essay-compilers">
+                <span>Read Essay &amp; Marginalia</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Essay 3 -->
+          <article class="essay-card" data-category="algorithms craft" data-essay-id="essay-notebook">
+            <div class="essay-meta-top">
+              <span class="essay-date">June 2025</span>
+              <span class="essay-dot">&bull;</span>
+              <span class="essay-read-time">5 min read</span>
+              <span class="essay-tag craft">Problem Solving</span>
+            </div>
+            <h3 class="essay-title">
+              <a href="javascript:void(0)" class="essay-open-trigger" data-essay-id="essay-notebook">
+                The 500-Problem Notebook: Why I Solve LeetCode on Physical Paper First
+              </a>
+            </h3>
+            <p class="essay-excerpt">
+              Typing code before holding the complete mental model is the root of friction. How keeping a fountain-pen journal of state transitions and edge cases transformed my algorithm speed and intuition.
+            </p>
+            <div class="essay-footer-row">
+              <div class="essay-keywords">
+                <span>#LeetCode</span>
+                <span>#PenAndPaper</span>
+                <span>#DeliberatePractice</span>
+              </div>
+              <button class="essay-action-btn essay-open-trigger" data-essay-id="essay-notebook">
+                <span>Read Essay &amp; Marginalia</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Essay 4 -->
+          <article class="essay-card" data-category="typography craft" data-essay-id="essay-marginalia">
+            <div class="essay-meta-top">
+              <span class="essay-date">April 2025</span>
+              <span class="essay-dot">&bull;</span>
+              <span class="essay-read-time">7 min read</span>
+              <span class="essay-tag typography">Typography &amp; Hypertext</span>
+            </div>
+            <h3 class="essay-title">
+              <a href="javascript:void(0)" class="essay-open-trigger" data-essay-id="essay-marginalia">
+                In Defense of Sidenotes: Rescuing Marginalia in Digital Publishing
+              </a>
+            </h3>
+            <p class="essay-excerpt">
+              Footnotes at the bottom of a web page break the train of thought. Edward Tufte and Renaissance manuscripts had it right: the margin is a parallel stream of consciousness where code, proofs, and commentary dance.
+            </p>
+            <div class="essay-footer-row">
+              <div class="essay-keywords">
+                <span>#TufteCSS</span>
+                <span>#EditorialDesign</span>
+                <span>#Hypertext</span>
+              </div>
+              <button class="essay-action-btn essay-open-trigger" data-essay-id="essay-marginalia">
+                <span>Read Essay &amp; Marginalia</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SECTION: THE LITERATE ALGORITHMIC LAB ══════════════════════ -->
+    <section class="section dsa-section" id="dsa-lab">
+      <div class="container">
+        
+        <div class="section-lead">
+          <div class="badge-row">
+            <span class="eyebrow">Literate Programming Lab</span>
+            <span class="live-tag">Interactive Sandbox</span>
+          </div>
+          <h2 class="section-title">
+            The Problem Solver's <em class="serif-italic">Algorithmic Sandbox</em>
+          </h2>
+          <p class="section-subtitle">
+            574+ LeetCode problems aren't just a number — they represent hours of proving sorting invariants, graph traversals, and recursion state machines. Run the literate visualizer below:
+          </p>
+        </div>
+
+        <!-- Live DSA Sandbox Component -->
+        <div class="dsa-sandbox-card">
+          
+          <div class="sandbox-toolbar">
+            <div class="toolbar-group">
+              <label for="algo-select">Algorithm:</label>
+              <select id="algo-select" class="custom-select">
+                <option value="quicksort">Quick Sort (Divide &amp; Conquer — O(N log N))</option>
+                <option value="binarysearch">Binary Search (Logarithmic Invariant — O(log N))</option>
+                <option value="twopointers">Two Pointers Partitioning (Linear Scan — O(N))</option>
+                <option value="bubblesort">Bubble Sort (Step Invariant — O(N²))</option>
+              </select>
+            </div>
+
+            <div class="toolbar-controls">
+              <button class="tool-btn" id="algo-shuffle-btn" title="Generate New Array">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                <span>Shuffle</span>
+              </button>
+              <button class="tool-btn" id="algo-step-btn" title="Execute One Step Invariant">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                <span>Step</span>
+              </button>
+              <button class="tool-btn primary" id="algo-play-btn" title="Run Algorithm Visualizer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="play-btn-text">Run Visualizer</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sandbox Main Layout: Bars + Literate Code Annotations -->
+          <div class="sandbox-main-layout">
+            
+            <!-- Bars Visualizer Display Area -->
+            <div class="sandbox-display" id="sandbox-display">
+              <div class="visualizer-bars-container" id="bars-container">
+                <!-- Dynamically populated bars -->
+              </div>
+            </div>
+
+            <!-- Literate Code Invariant Box -->
+            <div class="literate-invariant-box">
+              <div class="invariant-header">
+                <span class="inv-label">Mathematical Invariant &amp; Code</span>
+                <span class="inv-complexity" id="algo-complexity-tag">O(N log N) Avg</span>
+              </div>
+              <pre class="invariant-code"><code id="algo-code-display">// QuickSort Partition Step
+function partition(arr, low, high) {
+  const pivot = arr[high];
+  let i = low - 1;
+  for (let j = low; j < high; j++) {
+    if (arr[j] < pivot) {
+      i++;
+      swap(arr, i, j);
+    }
+  }
+  swap(arr, i + 1, high);
+  return i + 1;
+}</code></pre>
+            </div>
+
+          </div>
+
+          <!-- Live Step Status & Explanation -->
+          <div class="sandbox-status-bar">
+            <div class="status-left">
+              <span class="status-badge" id="algo-status-badge">Ready</span>
+              <span class="status-message" id="algo-status-message">Click "Run Visualizer" or "Step" to observe the algorithm in action.</span>
+            </div>
+            <div class="status-metrics">
+              <span>Comparisons: <strong id="metric-comparisons">0</strong></span>
+              <span>Swaps: <strong id="metric-swaps">0</strong></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LeetCode Breakdown Grid -->
+        <div class="leetcode-overview-grid">
+          
+          <div class="lc-card easy">
+            <div class="lc-card-header">
+              <span class="lc-pill easy">172 Solved</span>
+              <span class="lc-difficulty">Easy Fundamentals</span>
+            </div>
+            <p class="lc-desc">Array mutations, hash map lookups, string sanitization, and basic stack invariants.</p>
+            <span class="lc-tags">Hash Maps &bull; Two Pointers &bull; Strings</span>
+          </div>
+
+          <div class="lc-card medium">
+            <div class="lc-card-header">
+              <span class="lc-pill medium">295 Solved</span>
+              <span class="lc-difficulty">Medium Core</span>
+            </div>
+            <p class="lc-desc">Dynamic programming memoization, binary tree recursions, graph BFS/DFS, and sliding windows.</p>
+            <span class="lc-tags">1D/2D DP &bull; Trees &bull; Backtracking &bull; Graphs</span>
+          </div>
+
+          <div class="lc-card hard">
+            <div class="lc-card-header">
+              <span class="lc-pill hard">107 Solved</span>
+              <span class="lc-difficulty">Hard Optimizations</span>
+            </div>
+            <p class="lc-desc">Advanced state DP, segment trees, topological sorts, and tight constraint optimizations.</p>
+            <span class="lc-tags">Complex DP &bull; Union-Find &bull; Monotonic Queue</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SECTION: SELECTED WORKS & ARCHITECTURE ══════════════════════ -->
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-lead">
+          <span class="eyebrow">Architectural Case Studies</span>
+          <h2 class="section-title">
+            Case Studies in <em class="serif-italic">Code &amp; Systems</em>
+          </h2>
+          <p class="section-subtitle">
+            A curation of software systems emphasizing lean architecture, mathematical correctness, and visual elegance.
+          </p>
+        </div>
+
+        <div class="projects-editorial-list">
+
+          <!-- Project 1: AlgoFlow Visualizer -->
+          <article class="project-entry">
+            <div class="project-meta-col">
+              <span class="project-number">01</span>
+              <span class="project-year">2024 &ndash; 2025</span>
+              <div class="project-tags-list">
+                <span>JavaScript ES6+</span>
+                <span>Canvas API</span>
+                <span>Generators</span>
+                <span>Algorithm AST</span>
+              </div>
+            </div>
+            <div class="project-body-col">
+              <div class="project-title-row">
+                <h3 class="project-name">AlgoFlow &mdash; Coroutine Execution Engine</h3>
+                <div class="project-links">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn" title="View Source on GitHub">
+                    <span>Source</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+              <p class="project-summary">
+                A browser-native visualization engine built to demystify complex sorting routines and tree traversals. Engineered without third-party visualization wrappers to achieve 60fps rendering during high-speed step executions.
+              </p>
+              <div class="project-specs">
+                <div class="spec-item">
+                  <strong>Challenge:</strong> Maintaining fluid UI responsiveness during continuous recursive call frame animations.
+                </div>
+                <div class="spec-item">
+                  <strong>Solution:</strong> Custom generator-based execution runner allowing step-by-step yield, bidirectional state scrubbing, and literate code annotation.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: PulseData Dashboard -->
+          <article class="project-entry">
+            <div class="project-meta-col">
+              <span class="project-number">02</span>
+              <span class="project-year">2024</span>
+              <div class="project-tags-list">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>PostgreSQL</span>
+                <span>Cohort Modeling</span>
+              </div>
+            </div>
+            <div class="project-body-col">
+              <div class="project-title-row">
+                <h3 class="project-name">PulseData &mdash; SQL Analytics &amp; Retention Platform</h3>
+                <div class="project-links">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span>Source</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+              <p class="project-summary">
+                A data exploration workbench that connects relational database queries to dynamic cohort retention matrices and metric summaries. Features automated SQL subquery generation and indexing suggestions.
+              </p>
+              <div class="project-specs">
+                <div class="spec-item">
+                  <strong>Architecture:</strong> Normalized schema structure with optimized aggregate views and index tuning for sub-second analytical reporting.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Marginalia Engine -->
+          <article class="project-entry">
+            <div class="project-meta-col">
+              <span class="project-number">03</span>
+              <span class="project-year">2025</span>
+              <div class="project-tags-list">
+                <span>TypeScript</span>
+                <span>AST Parser</span>
+                <span>Tufte CSS</span>
+                <span>Static Generator</span>
+              </div>
+            </div>
+            <div class="project-body-col">
+              <div class="project-title-row">
+                <h3 class="project-name">Marginalia Engine &mdash; Sidenote Markdown Compiler</h3>
+                <div class="project-links">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span>Source</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+              <p class="project-summary">
+                A compiler for technical essays that parses inline marginalia syntax <code>^{sidenote: ...}</code> into responsive, fluid Tufte-style margin notes with zero client-side layout shift.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 4: FocusMate -->
+          <article class="project-entry">
+            <div class="project-meta-col">
+              <span class="project-number">04</span>
+              <span class="project-year">2024</span>
+              <div class="project-tags-list">
+                <span>JavaScript ES6</span>
+                <span>Web Audio</span>
+                <span>LocalStorage</span>
+                <span>Accessibility</span>
+              </div>
+            </div>
+            <div class="project-body-col">
+              <div class="project-title-row">
+                <h3 class="project-name">FocusMate &mdash; Minimalist Deep Work Terminal</h3>
+                <div class="project-links">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span>Source</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+              <p class="project-summary">
+                A distraction-free Pomodoro and deep work habit engine. Includes keyboard-first navigation, customizable interval cycles, offline state persistence, and ambient sound generator synthesized with the Web Audio API.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SECTION: THE LIBRARY & MARGINALIA ══════════════════════ -->
+    <section class="section bookshelf-section" id="bookshelf">
+      <div class="container">
+        
+        <div class="section-lead">
+          <span class="eyebrow">The Personal Library</span>
+          <h2 class="section-title">
+            Literature &amp; Engineering <em class="serif-italic">Marginalia</em>
+          </h2>
+          <p class="section-subtitle">
+            Books that have shaped how I reason about systems, language, and the philosophy of programming. Click any book to view detailed marginalia and takeaways:
+          </p>
+        </div>
+
+        <div class="bookshelf-grid">
+
+          <!-- Book 1 -->
+          <div class="book-card" data-book-id="ddia">
+            <div class="book-spine-mockup ddia-theme">
+              <span class="spine-title">Designing Data-Intensive Applications</span>
+              <span class="spine-author">Martin Kleppmann</span>
+            </div>
+            <div class="book-card-body">
+              <span class="book-category">Systems &amp; Architecture</span>
+              <h4 class="book-heading">Designing Data-Intensive Applications</h4>
+              <p class="book-note">
+                “Taught me that data systems are always trade-offs between consistency, availability, and latency. A masterclass in distributed engineering.”
+              </p>
+              <div class="book-card-footer">
+                <span class="book-status-tag read">Essential &bull; 10/10</span>
+                <span class="expand-prompt">Read Notes &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 2 -->
+          <div class="book-card" data-book-id="sicp">
+            <div class="book-spine-mockup sicp-theme">
+              <span class="spine-title">Structure and Interpretation of Computer Programs</span>
+              <span class="spine-author">Abelson &amp; Sussman</span>
+            </div>
+            <div class="book-card-body">
+              <span class="book-category">Computer Science Foundations</span>
+              <h4 class="book-heading">Structure and Interpretation of Computer Programs (SICP)</h4>
+              <p class="book-note">
+                “Programs must be written for people to read, and only incidentally for machines to execute. The cornerstone of literate programming.”
+              </p>
+              <div class="book-card-footer">
+                <span class="book-status-tag read">Canon &bull; 10/10</span>
+                <span class="expand-prompt">Read Notes &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 3 -->
+          <div class="book-card" data-book-id="geb">
+            <div class="book-spine-mockup geb-theme">
+              <span class="spine-title">Gödel, Escher, Bach: An Eternal Golden Braid</span>
+              <span class="spine-author">Douglas Hofstadter</span>
+            </div>
+            <div class="book-card-body">
+              <span class="book-category">Logic, Math &amp; Cognition</span>
+              <h4 class="book-heading">Gödel, Escher, Bach</h4>
+              <p class="book-note">
+                “A mind-bending exploration of recursion, strange loops, formal systems, and the genesis of consciousness. Where math meets music and poetry.”
+              </p>
+              <div class="book-card-footer">
+                <span class="book-status-tag read">Masterpiece &bull; 10/10</span>
+                <span class="expand-prompt">Read Notes &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 4 -->
+          <div class="book-card" data-book-id="pragmatic">
+            <div class="book-spine-mockup pragmatic-theme">
+              <span class="spine-title">The Pragmatic Programmer</span>
+              <span class="spine-author">David Thomas &bull; Andrew Hunt</span>
+            </div>
+            <div class="book-card-body">
+              <span class="book-category">Engineering Philosophy</span>
+              <h4 class="book-heading">The Pragmatic Programmer</h4>
+              <p class="book-note">
+                “Care about your craft. Don't live with broken windows, automate your tests, and write code that is pleasant for your future teammates to read.”
+              </p>
+              <div class="book-card-footer">
+                <span class="book-status-tag read">Philosophy &bull; 9.5/10</span>
+                <span class="expand-prompt">Read Notes &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 5 -->
+          <div class="book-card" data-book-id="elements">
+            <div class="book-spine-mockup elements-theme">
+              <span class="spine-title">The Elements of Style</span>
+              <span class="spine-author">Strunk &amp; White</span>
+            </div>
+            <div class="book-card-body">
+              <span class="book-category">Literary Craft</span>
+              <h4 class="book-heading">The Elements of Style</h4>
+              <p class="book-note">
+                “Omit needless words. Vigorous writing is concise. A sentence should contain no unnecessary words, a paragraph no unnecessary sentences.”
+              </p>
+              <div class="book-card-footer">
+                <span class="book-status-tag read">Stylistics &bull; 10/10</span>
+                <span class="expand-prompt">Read Notes &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 6 -->
+          <div class="book-card" data-book-id="grokking">
+            <div class="book-spine-mockup grokking-theme">
+              <span class="spine-title">Grokking Algorithms</span>
+              <span class="spine-author">Aditya Bhargava</span>
+            </div>
+            <div class="book-card-body">
+              <span class="book-category">Algorithms</span>
+              <h4 class="book-heading">Grokking Algorithms</h4>
+              <p class="book-note">
+                “What originally ignited my love for visual algorithm thinking. Demonstrated that the hardest DSA problems can be understood with intuitive spatial models.”
+              </p>
+              <div class="book-card-footer">
+                <span class="book-status-tag read">Foundational &bull; 10/10</span>
+                <span class="expand-prompt">Read Notes &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SECTION: DIGITAL GARDEN & MENTAL MODELS ══════════════════════ -->
+    <section class="section garden-section" id="digital-garden">
+      <div class="container">
+
+        <div class="section-lead">
+          <span class="eyebrow">Digital Garden</span>
+          <h2 class="section-title">
+            Axioms, Mental Models &amp; <em class="serif-italic">Epigrams</em>
+          </h2>
+          <p class="section-subtitle">
+            Unfinished thoughts, mathematical heuristics, and core principles distilled from years of writing and problem-solving.
+          </p>
+        </div>
+
+        <div class="garden-cards-grid">
+          
+          <div class="garden-card">
+            <span class="garden-num">§ 01</span>
+            <h4>Amortized Analysis as a Life Invariant</h4>
+            <p>
+              In algorithm analysis, an expensive operation is fine if its cost is spread across hundreds of $O(1)$ operations. In writing and engineering, difficult hours of deep research pay off across every subsequent paragraph and deployment.
+            </p>
+            <span class="garden-tag">Complexity &amp; Life</span>
+          </div>
+
+          <div class="garden-card">
+            <span class="garden-num">§ 02</span>
+            <h4>The Two-Draft Rule: Explore vs. Distill</h4>
+            <p>
+              Draft 1 of code is for discovery: making the state machine function. Draft 2 is for literature: refactoring so the logic reads with the cadence of natural prose. Never deploy Draft 1 without the editorial pass.
+            </p>
+            <span class="garden-tag">Craft &amp; Discipline</span>
+          </div>
+
+          <div class="garden-card">
+            <span class="garden-num">§ 03</span>
+            <h4>Cognitive Load &amp; The 7±2 Working Memory</h4>
+            <p>
+              George Miller's law of working memory dictates that no function or paragraph should force the reader to juggle more than 5 variables simultaneously. If it exceeds 5, split the abstraction.
+            </p>
+            <span class="garden-tag">Cognitive Science</span>
+          </div>
+
+          <div class="garden-card">
+            <span class="garden-num">§ 04</span>
+            <h4>The Semicolon and The Period</h4>
+            <p>
+              Both programmers and essayists care obsessively about delimiters. Punctuation in prose is syntax in code: it dictates the rhythm of thought and establishes semantic boundaries.
+            </p>
+            <span class="garden-tag">Typography &amp; Syntax</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SECTION: AUDIO & CREATIVE SPACE ══════════════════════ -->
+    <section class="section music-section" id="music-lounge">
+      <div class="container">
+        
+        <div class="section-lead">
+          <span class="eyebrow">Audio &amp; Focus Rituals</span>
+          <h2 class="section-title">
+            The Deep Work <em class="serif-italic">Soundscape</em>
+          </h2>
+          <p class="section-subtitle">
+            Sound synthesis and ambient generators designed to sustain 4-hour uninterrupted coding and writing flow states.
+          </p>
+        </div>
+
+        <div class="music-lounge-grid">
+
+          <!-- Ambient Soundboard -->
+          <div class="soundboard-card">
+            <div class="soundboard-header">
+              <h4>Ambient Sound Generator</h4>
+              <span class="soundboard-sub">Pure Web Audio API &bull; Zero external network streams</span>
+            </div>
+            <div class="soundboard-controls">
+              <button class="sound-toggle-btn" data-sound="rain" id="rain-btn">
+                <span class="sound-icon">🌧️</span>
+                <span class="sound-name">Gentle Rain</span>
+                <span class="sound-status">OFF</span>
+              </button>
+              <button class="sound-toggle-btn" data-sound="waves" id="waves-btn">
+                <span class="sound-icon">🌊</span>
+                <span class="sound-name">Ocean Waves</span>
+                <span class="sound-status">OFF</span>
+              </button>
+              <button class="sound-toggle-btn" data-sound="white" id="white-btn">
+                <span class="sound-icon">📻</span>
+                <span class="sound-name">Vinyl Static</span>
+                <span class="sound-status">OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Curated Focus Playlists -->
+          <div class="playlists-card">
+            <div class="soundboard-header">
+              <h4>Curated Deep Work Sets</h4>
+              <span class="soundboard-sub">What I play during rigorous algorithm sessions</span>
+            </div>
+            <ul class="playlist-list">
+              <li>
+                <span class="pl-icon">🎹</span>
+                <div>
+                  <strong>Neo-Classical &amp; Piano</strong>
+                  <p>Nils Frahm, Max Richter, Ólafur Arnalds</p>
+                </div>
+                <span class="pl-tag">Algorithm Focus</span>
+              </li>
+              <li>
+                <span class="pl-icon">☕</span>
+                <div>
+                  <strong>Warm Lo-Fi &amp; Ambient Textures</strong>
+                  <p>Chillhop Music, Lofi Girl, C418</p>
+                </div>
+                <span class="pl-tag">Writing Essays</span>
+              </li>
+              <li>
+                <span class="pl-icon">🌌</span>
+                <div>
+                  <strong>Ambient Modular Synth</strong>
+                  <p>Tycho, Jon Hopkins, Boards of Canada</p>
+                </div>
+                <span class="pl-tag">System Design</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SECTION: CORRESPONDENCE & GUESTBOOK ══════════════════════ -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+
+        <div class="section-lead text-center">
+          <span class="eyebrow">Correspondence</span>
+          <h2 class="section-title">
+            Let's start a <em class="serif-italic">conversation</em>.
+          </h2>
+          <p class="section-subtitle max-w">
+            Whether you have an internship or engineering opportunity, want to debate a distributed systems trade-off, or share book &amp; typography recommendations &mdash; my inbox is open.
+          </p>
+        </div>
+
+        <div class="contact-editorial-layout">
+
+          <!-- Direct Channels Panel -->
+          <div class="contact-details-panel">
+            
+            <div class="direct-email-card">
+              <span class="panel-label">Primary Correspondence</span>
+              <a href="mailto:enoshjohncooper@gmail.com" class="direct-email-link" id="contact-email-link">
+                enoshjohncooper@gmail.com
+              </a>
+              <div class="copy-action-row">
+                <button class="btn btn-secondary btn-sm" id="copy-email-contact-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy Address</span>
+                </button>
+                <span class="response-note">&bull; Responds within 24 hours</span>
+              </div>
+            </div>
+
+            <!-- Handcrafted Guestbook Stamp -->
+            <div class="guestbook-stamp-card">
+              <div class="stamp-info">
+                <span class="stamp-emoji">🔖</span>
+                <div>
+                  <h4>Visitor Stamp &amp; Bookmark</h4>
+                  <p>Leave a quiet nod if you enjoyed browsing this digital study.</p>
+                </div>
+              </div>
+              <button class="stamp-btn" id="stamp-btn">
+                <span>Stamp Page</span>
+                <span class="stamp-counter" id="stamp-counter">142</span>
+              </button>
+            </div>
+
+            <!-- Social Networks -->
+            <div class="network-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="net-link">GitHub &rarr;</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="net-link">LinkedIn &rarr;</a>
+              <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="net-link">LeetCode &rarr;</a>
+            </div>
+
+          </div>
+
+          <!-- Letter Form Panel -->
+          <div class="contact-letter-panel">
+            <form class="editorial-form" id="contact-form">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sender-name">Your Name</label>
+                  <input type="text" id="sender-name" placeholder="e.g. Eleanor Vance" required />
+                </div>
+                <div class="form-field">
+                  <label for="sender-email">Your Email</label>
+                  <input type="email" id="sender-email" placeholder="e.g. eleanor@studio.org" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="sender-subject">Subject / Inquiry Type</label>
+                <select id="sender-subject" class="custom-select">
+                  <option value="internship">Software Engineering / Internship</option>
+                  <option value="essay">Discussion on an Essay / Idea</option>
+                  <option value="collaboration">Open Source Collaboration</option>
+                  <option value="books">Book or Music Recommendation</option>
+                  <option value="other">General Greeting</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="sender-message">Message / Letter</label>
+                <textarea id="sender-message" rows="5" placeholder="Hey Enosh, I read your essay on invariants and wanted to share..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                <span>Dispatch Letter</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <div class="form-feedback-text" id="form-feedback"></div>
+            </form>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
   </main>
 
   <!-- ─── FOOTER ─── -->
-  <footer>
-    <p>&copy; 2025 Enosh. Built with passion and code.</p>
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p class="footer-brand">Enosh John Cooper &bull; 2025</p>
+        <p class="footer-sub">Typeset in Newsreader, JetBrains Mono &amp; Plus Jakarta Sans. Built with pure semantic HTML, vanilla CSS &amp; Web Audio.</p>
+      </div>
+      <div class="footer-right">
+        <button class="footer-shortcut-hint" id="footer-shortcuts-btn" title="View Keyboard Shortcuts">
+          <kbd>?</kbd> Shortcuts
+        </button>
+        <a href="#hero" class="back-to-top">Return to top &uarr;</a>
+      </div>
+    </div>
   </footer>
 
-  <!-- Three.js CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- Main Script -->
+  <!-- ══════════════════════ MODAL 1: DISTRACTION-FREE ESSAY READER ══════════════════════ -->
+  <div class="reader-modal-overlay" id="essay-reader-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="reader-container">
+      
+      <!-- Reading Progress Bar -->
+      <div class="reading-progress-track">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
+      </div>
+
+      <!-- Reader Top Toolbar -->
+      <div class="reader-toolbar">
+        <div class="reader-toolbar-left">
+          <span class="reader-chip">Reader View</span>
+          <span class="reader-meta-text" id="reader-meta-category">Algorithms &amp; Invariants</span>
+        </div>
+        <div class="reader-toolbar-right">
+          <!-- Text Size Adjusters -->
+          <div class="reader-font-controls">
+            <button class="font-ctrl-btn" id="font-decrease-btn" title="Decrease font size">A-</button>
+            <button class="font-ctrl-btn" id="font-increase-btn" title="Increase font size">A+</button>
+          </div>
+          <button class="reader-close-btn" id="reader-close-btn" aria-label="Close reader">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reader Content Area (Scrollable) -->
+      <div class="reader-scrollable-body" id="reader-scroll-container">
+        <article class="reader-article-content" id="reader-article-content">
+          <!-- Dynamically injected essay content -->
+        </article>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════ MODAL 2: COMMAND PALETTE (⌘K) ══════════════════════ -->
+  <div class="command-palette-overlay" id="command-palette-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="palette-card">
+      <div class="palette-search-row">
+        <svg class="palette-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="palette-search-input" placeholder="Type a command, essay name, or jump to section..." autocomplete="off" />
+        <span class="palette-esc-badge">ESC</span>
+      </div>
+
+      <div class="palette-results-list" id="palette-results">
+        <!-- Dynamically rendered search results -->
+      </div>
+
+      <div class="palette-footer-row">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Select</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ MODAL 3: BOOK MARGINALIA DRAWER ══════════════════════ -->
+  <div class="book-drawer-overlay" id="book-drawer-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="book-drawer-card">
+      <div class="book-drawer-header">
+        <div class="book-drawer-header-left">
+          <span class="drawer-label">Marginalia &amp; Exegesis</span>
+          <h3 class="drawer-book-title" id="drawer-book-title">Designing Data-Intensive Applications</h3>
+          <span class="drawer-book-author" id="drawer-book-author">by Martin Kleppmann</span>
+        </div>
+        <button class="drawer-close-btn" id="book-drawer-close" aria-label="Close book drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="book-drawer-body" id="drawer-book-content">
+        <!-- Dynamically rendered book notes -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Application -->
   <script src="script.js"></script>
 
 </body>
